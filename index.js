@@ -349,6 +349,17 @@ morgan.token('pid', function getPidToken (req) {
 })
 
 /**
+ * request protocol (http or https)
+ */
+
+morgan.token('protocol', function getProtocolToken (req) {
+  if (req.protocol) {
+    return req.protocol
+  }
+  return req.connection && req.connection.encrypted ? 'https' : 'http'
+})
+
+/**
  * HTTP version
  */
 
